@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora chmod</title>
+<link rel="stylesheet" href="pantalla.css">
+</head>
+<body>
+
+<div class="card">
+    <h1>Calculadora chmod</h1>
+
+    <!-- INPUT -->
+    <input 
+        type="text" 
+        id="numero" 
+        placeholder="Ej: 754"
+        maxlength="3"
+        oninput="validarInput(this); desdeNumero()">
+
+    <!-- PERMISOS -->
+    <div class="contenedor">
+
+        <div class="grupo usuario">
+            <h3>Usuario</h3>
+            <label><input type="checkbox" value="4" onchange="calcular()"> r</label>
+            <label><input type="checkbox" value="2" onchange="calcular()"> w</label>
+            <label><input type="checkbox" value="1" onchange="calcular()"> x</label>
+        </div>
+
+        <div class="grupo grupo2">
+            <h3>Grupo</h3>
+            <label><input type="checkbox" value="4" onchange="calcular()"> r</label>
+            <label><input type="checkbox" value="2" onchange="calcular()"> w</label>
+            <label><input type="checkbox" value="1" onchange="calcular()"> x</label>
+        </div>
+
+        <div class="grupo otros">
+            <h3>Otros</h3>
+            <label><input type="checkbox" value="4" onchange="calcular()"> r</label>
+            <label><input type="checkbox" value="2" onchange="calcular()"> w</label>
+            <label><input type="checkbox" value="1" onchange="calcular()"> x</label>
+        </div>
+
+    </div>
+
+    <!-- RESULTADO -->
+    <h2 id="resultado">000</h2>
+    <p id="textoPermisos">--- --- ---</p>
+
+    <!-- BOTONES -->
+    <button onclick="calcular()">Calcular</button>
+    <button class="borrar" onclick="limpiar()">Borrar</button>
+</div>
+
+<script src="java.js"></script>
+</body>
+</html>
